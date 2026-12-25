@@ -84,6 +84,8 @@ local lives_label = label(game, "LIVES 3", 18, 0xffb24c, 225, 22)
 local progress_label = label(game, "MOON 0%", 18, 0x94c4e6, 20, 54)
 local score_label = label(game, "SCORE 0", 16, 0xeaf7ff, 20, 82)
 local best_label = label(game, "BEST 0", 16, 0xeaf7ff, 225, 82)
+local hit_label = label(game, "HIT!", 20, 0xff6b6b, 250, 105)
+show(hit_label, false)
 
 local lanes = { 38, 146, 254 }
 local rocket = image(game, "rocket.png", lanes[2], 285)
@@ -96,6 +98,7 @@ end
 
 local lane, lives, ticks, state = 2, 3, 0, "home"
 local next_spawn = 40
+local hit_until = 0
 local score, best, best_dirty, read_failed = 0, 0, false, false
 local storage_error
 local save_path = "/data/rocket_launch_highscore.txt"
@@ -187,6 +190,7 @@ local timer
 local function finish(won)
     state = won and "won" or "lost"
     timer:pause()
+    show(hit_label, false)
     if won then add_points(100) end
     save_best()
     result_art:set { src = dir .. (won and "landed.png" or "wreck.png") }
@@ -213,6 +217,10 @@ end
 local function tick()
     if state ~= "playing" then return end
     ticks = ticks + 1
+    if hit_until > 0 and ticks >= hit_until then
+        show(hit_label, false)
+        hit_until = 0
+    end
     if ticks == next_spawn then
         spawn()
         local interval = ticks < 200 and 40 or (ticks < 400 and 32 or 26)
@@ -228,6 +236,8 @@ local function tick()
                 lives = lives - 1
                 lives_label:set { text = "LIVES " .. lives }
                 if lives == 0 then finish(false); return end
+                hit_until = ticks + 12
+                show(hit_label, true)
             elseif obstacle.y > 390 then
                 obstacle.active = false
                 show(obstacle.sprite, false)
@@ -247,6 +257,8 @@ timer:pause()
 start_game = function()
     lane, lives, ticks, state = 2, 3, 0, "playing"
     next_spawn = 40
+    hit_until = 0
+    show(hit_label, false)
     score = 0
     for _, obstacle in ipairs(obstacles) do
         obstacle.active = false

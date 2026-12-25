@@ -23,7 +23,8 @@ Tap **Play Moon Mission** to open the game. Tap the left or right side of the
 play area to move between three lanes and avoid asteroids and space junk. You
 have three lives; reach the growing moon after about 30 seconds to win. Each
 obstacle dodged earns 10 points, and reaching the moon earns 100 more. The
-obstacles appear more frequently as you approach the moon. A successful
+obstacles appear more frequently as you approach the moon. A brief **HIT!**
+indicator appears when you lose a life and remain in play. A successful
 landing shows the lunar surface through the cockpit; losing all three lives
 leaves the damaged rocket floating in space. The best score is saved on the
 band; a message appears if it cannot be saved.
