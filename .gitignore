@@ -2,3 +2,10 @@ prototype/preview.png
 prototype/build/
 prototype/dist/*
 !prototype/dist/space-test.face
+space/preview.png
+space/aod/
+space/script/space.png
+space/script/rocket.png
+space/build/
+space/dist/*
+!space/dist/rocket-launch.face

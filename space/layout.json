@@ -1,0 +1,57 @@
+{
+  "canvas": {
+    "width": 336,
+    "height": 480
+  },
+  "assets": {
+    "digitSets": {
+      "aod": {
+        "digits": [
+          "aod/0.png", "aod/1.png", "aod/2.png", "aod/3.png", "aod/4.png",
+          "aod/5.png", "aod/6.png", "aod/7.png", "aod/8.png", "aod/9.png"
+        ],
+        "minus": "aod/minus.png"
+      }
+    }
+  },
+  "normal": {
+    "widgets": []
+  },
+  "aod": {
+    "enabled": true,
+    "widgets": [
+      {
+        "id": "aod-colon",
+        "type": "image",
+        "asset": "aod/colon.png",
+        "x": 164,
+        "y": 220,
+        "z": 0
+      },
+      {
+        "id": "aod-hour",
+        "type": "number",
+        "source": "hour",
+        "digitSet": "aod",
+        "digits": 2,
+        "align": "left",
+        "leadingZero": true,
+        "x": 116,
+        "y": 220,
+        "z": 1
+      },
+      {
+        "id": "aod-minute",
+        "type": "number",
+        "source": "minute",
+        "digitSet": "aod",
+        "digits": 2,
+        "align": "left",
+        "leadingZero": true,
+        "x": 172,
+        "y": 220,
+        "z": 2
+      }
+    ]
+  }
+}
