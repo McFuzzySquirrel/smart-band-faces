@@ -1,25 +1,27 @@
 # Rocket Launch
 
-A dark starfield, colorful rocket and tap-to-time game for the **Xiaomi Smart
+A dark starfield, colorful rocket and moon mission for the **Xiaomi Smart
 Band 10 Pro** (336 x 480). The face displays the time, date, battery and steps.
 
 <img src="screenshots/rocket-launch.png" width="220" alt="Rocket Launch watch face with time, date, battery, steps and a rocket">
-<img src="screenshots/game-score.png" width="220" alt="Rocket Launch watch face showing a game score">
+<img src="screenshots/moon-mission.png" width="220" alt="Moon mission game with a rocket dodging space junk">
 
 Screenshots are simulated using sample data; they are not device photographs.
-The preliminary touch-test package was installed on a Band 10 Pro running
-firmware 3.201.026. This face and its dim, time-only always-on display still
-need to be checked on the physical band. Behavior may vary by firmware.
+An earlier Rocket Launch version was installed on a Band 10 Pro running
+firmware 3.201.026. The updated moon mission and dim, time-only always-on
+display still need to be checked on the physical band. Behavior may vary by
+firmware.
 
 ## Download and play
 
 Download [`rocket-launch.face`](dist/rocket-launch.face) with GitHub's
 download button and follow the [iPhone installation guide](../README.md#install-using-an-iphone).
 
-Tap the bottom panel to launch. Tap again when the moving marker reaches the
-gold zone: closer to the center means a higher score, with 100 as the maximum.
-Tap again to replay. If the screen sleeps during a game, the round resets.
-Long-press outside the panel to switch to another face.
+Tap **Play Moon Mission** to open the game. Use **Left** and **Right** to move
+between three lanes and avoid asteroids and space junk. You have three lives;
+reach the moon after about 30 seconds to win. Use **Home** to return to the
+clock, or **Retry** after a win or loss. The game pauses while the screen
+sleeps. Long-press an empty area to switch to another face.
 
 ## Build on Linux
 

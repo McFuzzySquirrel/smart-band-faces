@@ -10,10 +10,10 @@ These are independent community projects, not official Xiaomi products.
 | --- | --- | --- | --- |
 | [Rocket Launch](space/README.md) | Xiaomi Smart Band 10 Pro | [Screenshot](space/screenshots/rocket-launch.png) | [rocket-launch.face](space/dist/rocket-launch.face) |
 
-Rocket Launch combines a starfield clock with a tap-to-time rocket game. The
+Rocket Launch combines a starfield clock with a moon-bound obstacle game. The
 screenshots are from a simulator with sample data, not photographs of a band.
-The preliminary compatibility face was tested on a Band 10 Pro with firmware
-3.201.026; the Rocket Launch package still needs a physical-device check.
+An earlier Rocket Launch version was tested on a Band 10 Pro with firmware
+3.201.026; the updated moon mission still needs a physical-device check.
 
 ## Install using an iPhone
 
