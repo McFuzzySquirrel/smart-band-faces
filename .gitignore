@@ -9,6 +9,8 @@ space/script/rocket.png
 space/script/moon.png
 space/script/asteroid.png
 space/script/junk.png
+space/script/landed.png
+space/script/wreck.png
 space/build/
 space/dist/*
 !space/dist/rocket-launch.face

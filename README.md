@@ -12,8 +12,9 @@ These are independent community projects, not official Xiaomi products.
 
 Rocket Launch combines a starfield clock with a moon-bound obstacle game. The
 screenshots are from a simulator with sample data, not photographs of a band.
-Rocket Launch has been tested on a Band 10 Pro with firmware 3.201.026,
-including its controls and saved high score.
+An earlier Rocket Launch version was tested on a Band 10 Pro with firmware
+3.201.026, including its controls and saved high score. The updated mission
+has not yet been checked on the physical band.
 
 ## Install using an iPhone
 

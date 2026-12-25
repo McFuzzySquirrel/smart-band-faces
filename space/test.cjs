@@ -74,13 +74,14 @@ subscriptions.systemStatusBattery(nil, 85 * 256)
 subscriptions.healthStepCount(nil, 6420 * 256)
 assert(battery.props.text == "BAT 85%" and steps.props.text == "6420")
 
-local play, retry, home_button
+local play, retry, home_button, result_home
 for _, o in ipairs(objects) do
     if o.props.w == 296 and o.props.h == 70 then play = o end
-    if o.props.w == 222 and o.props.h == 44 then retry = o end
+    if o.props.w == 140 and o.props.x == 20 and o.props.y == 405 then retry = o end
+    if o.props.w == 140 and o.props.x == 176 and o.props.y == 405 then result_home = o end
     if o.props.w == 80 and o.props.h == 36 then home_button = o end
 end
-assert(play and left_zone and right_zone and retry and home_button and game.flags[lvgl.FLAG.HIDDEN])
+assert(play and left_zone and right_zone and retry and home_button and result_home and game.flags[lvgl.FLAG.HIDDEN])
 assert(left_zone.props.x == 0 and right_zone.props.x == 168)
 assert(left_zone.props.y == 110 and left_zone.props.h == 370)
 assert(best == 30 and best_label.props.text == "BEST 30")
@@ -109,6 +110,7 @@ assert(lives == 2)
 hit(); hit()
 assert(state == "lost" and lives == 0 and timer.paused)
 assert(result_title.props.text == "MISSION FAILED" and not result.flags[lvgl.FLAG.HIDDEN])
+assert(result_art.props.src == dir .. "wreck.png")
 move(-1)
 assert(lane == 3)
 retry.callback(nil, lvgl.EVENT.SHORT_CLICKED)
@@ -129,14 +131,23 @@ best = 0
 load_best()
 assert(best == 50 and best_label.props.text == "BEST 50")
 retry.callback(nil, lvgl.EVENT.SHORT_CLICKED)
-spawn = function() end
+local spawn_ticks = {}
+spawn = function() spawn_ticks[#spawn_ticks + 1] = ticks end
 for i = 1, 599 do tick() end
 assert(state == "playing" and progress_label.props.text == "MOON 98%")
-assert(moon.props.zoom > 160)
+assert(moon.props.zoom >= 370)
+assert(spawn_ticks[1] == 40 and spawn_ticks[2] == 80)
+for i = 2, #spawn_ticks do
+    local elapsed = spawn_ticks[i] - spawn_ticks[i - 1]
+    local previous = spawn_ticks[i - 1]
+    assert(elapsed == (previous < 200 and 40 or (previous < 400 and 32 or 26)))
+    assert(elapsed >= 26)
+end
 tick()
 assert(state == "won" and timer.paused and progress_label.props.text == "MOON 100%")
 assert(result_title.props.text == "MOON REACHED!" and score == 100 and saved_data == "100")
-home_button.callback(nil, lvgl.EVENT.SHORT_CLICKED)
+assert(result_art.props.src == dir .. "landed.png")
+result_home.callback(nil, lvgl.EVENT.SHORT_CLICKED)
 assert(state == "home" and not home.flags[lvgl.FLAG.HIDDEN])
 assert(game.flags[lvgl.FLAG.HIDDEN])
 pageOnResume()
@@ -151,6 +162,9 @@ assert(read_failed and notice.props.text == "HIGH SCORE UNAVAILABLE")
 add_points(1000)
 save_best()
 assert(saved_data == "900")
+start_game()
+finish(false)
+assert(result_notice.props.text == "HIGH SCORE UNAVAILABLE")
 `;
 
 fengari.load(`${mock}\n${source}\n${checks}`, "rocket-launch-test")();

@@ -5,11 +5,14 @@ Band 10 Pro** (336 x 480). The face displays the time, date, battery and steps.
 
 <img src="screenshots/rocket-launch.png" width="220" alt="Rocket Launch watch face with time, date, battery, steps and a rocket">
 <img src="screenshots/moon-mission.png" width="220" alt="Moon mission game with a rocket dodging space junk">
+<img src="screenshots/moon-landing.png" width="220" alt="The lunar surface seen from the landed rocket">
+<img src="screenshots/rocket-wreck.png" width="220" alt="A broken rocket floating in space">
 
 Screenshots are simulated using sample data; they are not device photographs.
-The face, game controls and saved high score have been tested on a Band 10 Pro
-running firmware 3.201.026. The dim, time-only always-on display has not been
-confirmed on the physical band. Behavior may vary by firmware.
+An earlier version's controls and saved high score were tested on a Band 10 Pro
+running firmware 3.201.026. The updated mission and the dim, time-only
+always-on display have not been confirmed on the physical band. Behavior may
+vary by firmware.
 
 ## Download and play
 
@@ -20,7 +23,10 @@ Tap **Play Moon Mission** to open the game. Tap the left or right side of the
 play area to move between three lanes and avoid asteroids and space junk. You
 have three lives; reach the growing moon after about 30 seconds to win. Each
 obstacle dodged earns 10 points, and reaching the moon earns 100 more. The
-best score is saved on the band; a message appears if it cannot be saved.
+obstacles appear more frequently as you approach the moon. A successful
+landing shows the lunar surface through the cockpit; losing all three lives
+leaves the damaged rocket floating in space. The best score is saved on the
+band; a message appears if it cannot be saved.
 
 Use **Home** to return to the clock, or **Retry** after a win or loss. The game
 pauses while the screen sleeps. Long-press the top of the game screen, outside

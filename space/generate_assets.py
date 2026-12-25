@@ -69,7 +69,7 @@ ellipse((2, 2, 58, 58), "#d8e6e9", "#93aab6", 2)
 ellipse((12, 14, 23, 25), "#b2c4cd")
 ellipse((32, 29, 47, 44), "#b2c4cd")
 ellipse((14, 37, 22, 45), "#b2c4cd")
-moon.resize((60, 60), Image.Resampling.LANCZOS).save(ROOT / "script" / "moon.png")
+moon.save(ROOT / "script" / "moon.png")
 
 asteroid = Image.new("RGBA", (40 * SCALE, 40 * SCALE))
 draw = ImageDraw.Draw(asteroid)
@@ -89,6 +89,40 @@ draw.rectangle(points((32, 13, 39, 25)), fill="#4a7190")
 line((13, 12, 27, 28), "#50768c", 2)
 line((27, 12, 13, 28), "#50768c", 2)
 junk.resize((40, 40), Image.Resampling.LANCZOS).save(ROOT / "script" / "junk.png")
+
+landed = Image.new("RGB", (336 * SCALE, 480 * SCALE), "#111d30")
+draw = ImageDraw.Draw(landed)
+draw.rounded_rectangle(points((18, 82, 318, 342)), radius=42 * SCALE,
+                       fill="#526a79", outline="#9cb1b8", width=4 * SCALE)
+draw.rounded_rectangle(points((38, 101, 298, 322)), radius=28 * SCALE,
+                       fill="#070f25")
+ellipse((216, 119, 252, 155), "#80b9df")
+draw.polygon([points(p) for p in ((38, 246), (92, 207), (132, 235),
+                                 (185, 192), (248, 229), (298, 205),
+                                 (298, 322), (38, 322))], fill="#b4bec3")
+ellipse((67, 263, 125, 281), "#8f9da5")
+ellipse((190, 273, 260, 294), "#8f9da5")
+line((55, 292, 279, 292), "#d8dfe0", 2)
+draw.rounded_rectangle(points((82, 329, 254, 367)), radius=8 * SCALE,
+                       fill="#26394a", outline="#87a9b5", width=2 * SCALE)
+for x in (106, 134, 162, 190, 218):
+    ellipse((x, 341, x + 7, 348), "#5dc2d8")
+landed.resize((336, 480), Image.Resampling.LANCZOS).save(ROOT / "script" / "landed.png")
+
+wreck = image.convert("RGBA").resize((336 * SCALE, 480 * SCALE), Image.Resampling.LANCZOS)
+draw = ImageDraw.Draw(wreck)
+front = rocket.crop((0, 0, 44, 49)).resize((66 * SCALE, 74 * SCALE))
+rear = rocket.crop((0, 51, 44, 80)).resize((66 * SCALE, 44 * SCALE))
+front = front.rotate(-35, resample=Image.Resampling.BICUBIC, expand=True)
+rear = rear.rotate(-55, resample=Image.Resampling.BICUBIC, expand=True)
+wreck.alpha_composite(front, (145 * SCALE, 158 * SCALE))
+wreck.alpha_composite(rear, (80 * SCALE, 235 * SCALE))
+line((145, 235, 162, 222), "#fbac5c", 2)
+line((145, 235, 153, 253), "#fbac5c", 2)
+draw.polygon([points(p) for p in ((216, 190), (227, 185), (222, 200))], fill="#f46a59")
+draw.polygon([points(p) for p in ((78, 279), (89, 271), (95, 282))], fill="#d0e6ee")
+ellipse((224, 260, 232, 268), "#80b9df")
+wreck.convert("RGB").resize((336, 480), Image.Resampling.LANCZOS).save(ROOT / "script" / "wreck.png")
 
 preview = image.copy()
 preview.paste(rocket, (198, 230), rocket)
