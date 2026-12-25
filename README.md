@@ -1,14 +1,15 @@
 # Smart Band Faces
 
-A collection of custom watch faces for Xiaomi smart bands. Each face has its
-own source, downloadable package, device compatibility notes and instructions.
-These are independent community projects, not official Xiaomi products.
+A collection of custom watch faces. Each face has its own source, device
+compatibility notes and instructions. These are independent community projects,
+not official Xiaomi or Amazfit products.
 
 ## Faces
 
 | Face | Device | Preview | Download |
 | --- | --- | --- | --- |
 | [Rocket Launch](space/README.md) | Xiaomi Smart Band 10 Pro | [Screenshot](space/screenshots/rocket-launch.png) | [rocket-launch.face](space/dist/rocket-launch.face) |
+| [Rocket Launch (experimental)](bip6/README.md) | Amazfit Bip 6 | Not yet tested on device | [rocket-launch-bip6.zab](bip6/dist/rocket-launch-bip6.zab) |
 
 Rocket Launch combines a starfield clock with a moon-bound obstacle game. The
 screenshots are from a simulator with sample data, not photographs of a band.
@@ -17,6 +18,9 @@ An earlier Rocket Launch version was tested on a Band 10 Pro with firmware
 has not yet been checked on the physical band.
 
 ## Install using an iPhone
+
+For the experimental Bip 6 version, see its separate
+[Zepp preview instructions](bip6/README.md#preview-with-an-iphone).
 
 1. Pair the band with Mi Fitness, then install
    [Band Faces](https://apps.apple.com/app/band-faces/id6826762523).
@@ -35,7 +39,8 @@ an empty area to switch back; otherwise use the face manager in your app.
 Each finished face lives in its own directory, with its source, build
 instructions, screenshots and package. `prototype/` contains the separate
 Band 10 Pro compatibility-test face. See [Rocket Launch](space/README.md) for
-Linux build and testing instructions.
+Linux build and testing instructions. `bip6/` contains the experimental
+Amazfit port.
 
 ## Acknowledgements
 

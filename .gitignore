@@ -14,3 +14,9 @@ space/script/wreck.png
 space/build/
 space/dist/*
 !space/dist/rocket-launch.face
+bip6/assets/
+bip6/.venv/
+bip6/dist/
+!bip6/dist/
+bip6/dist/*
+!bip6/dist/rocket-launch-bip6.zab
