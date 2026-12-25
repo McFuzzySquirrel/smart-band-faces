@@ -80,9 +80,12 @@ show(game, false)
 label(game, "MOON MISSION", 20, 0xeaf7ff, 20, 20)
 local lives_label = label(game, "LIVES 3", 18, 0xffb24c, 225, 22)
 local progress_label = label(game, "MOON 0%", 18, 0x94c4e6, 20, 54)
-image(game, "moon.png", 138, 82)
+local score_label = label(game, "SCORE 0", 16, 0xeaf7ff, 20, 82)
+local best_label = label(game, "BEST 0", 16, 0xeaf7ff, 225, 82)
+local moon = image(game, "moon.png", 138, 115)
+moon:set { zoom = 160 }
 
-local lanes = { 50, 146, 242 }
+local lanes = { 38, 146, 254 }
 local rocket = image(game, "rocket.png", lanes[2], 285)
 local obstacles = {}
 for i = 1, 4 do
@@ -92,10 +95,75 @@ for i = 1, 4 do
 end
 
 local lane, lives, ticks, state = 2, 3, 0, "home"
+local score, best, best_dirty, read_failed = 0, 0, false, false
+local save_path = "/data/rocket_launch_highscore.txt"
+local notice = label(game, "TAP LEFT / RIGHT", 16, 0x9ab8d2, 83, 449)
+local function load_best()
+    local ok, value, reason = pcall(function()
+        local file, err = io.open(save_path, "r")
+        if not file then return nil, err end
+        local text = file:read("*l")
+        local closed, close_error = file:close()
+        if not closed then error(close_error or "close failed") end
+        local saved = tonumber(text)
+        if not saved or saved < 0 or saved ~= math.floor(saved) then
+            error("invalid high score")
+        end
+        return saved
+    end)
+    if ok and value ~= nil then
+        best = value
+    elseif not ok or not reason or not reason:lower():find("no such file", 1, true) then
+        read_failed = true
+        notice:set { text = "HIGH SCORE UNAVAILABLE" }
+    end
+    best_label:set { text = "BEST " .. best }
+end
+local function save_best()
+    if not best_dirty or read_failed then return end
+    local ok = pcall(function()
+        local file, err = io.open(save_path, "w")
+        if not file then error(err or "open failed") end
+        local written, write_error = file:write(tostring(best))
+        if not written then
+            file:close()
+            error(write_error or "write failed")
+        end
+        local closed, close_error = file:close()
+        if not closed then error(close_error or "close failed") end
+    end)
+    if ok then
+        best_dirty = false
+        notice:set { text = "TAP LEFT / RIGHT" }
+    else
+        notice:set { text = "HIGH SCORE NOT SAVED" }
+    end
+end
+local function add_points(points)
+    score = score + points
+    score_label:set { text = "SCORE " .. score }
+    if score > best then
+        best, best_dirty = score, true
+        best_label:set { text = "BEST " .. best }
+    end
+end
+load_best()
+
 local return_home, move
+local function touch_zone(x, direction)
+    local zone = container(game, {
+        x = x, y = 110, w = 168, h = 370, bg_opa = lvgl.OPA(0),
+        border_width = 0, pad_all = 0,
+    })
+    zone:add_flag(lvgl.FLAG.CLICKABLE)
+    zone:onevent(lvgl.EVENT.ALL, function(_, code)
+        if code == lvgl.EVENT.SHORT_CLICKED then move(direction) end
+    end)
+    return zone
+end
+local left_zone = touch_zone(0, -1)
+local right_zone = touch_zone(168, 1)
 button(game, "HOME", 236, 51, 80, 36, 0x314765, function() return_home() end)
-button(game, "< LEFT", 20, 408, 140, 55, 0x176c9c, function() move(-1) end)
-button(game, "RIGHT >", 176, 408, 140, 55, 0x176c9c, function() move(1) end)
 
 local result = container(game, {
     x = 25, y = 172, w = 286, h = 150, radius = 18,
@@ -111,8 +179,10 @@ local timer
 local function finish(won)
     state = won and "won" or "lost"
     timer:pause()
+    if won then add_points(100) end
+    save_best()
     result_title:set { text = won and "MOON REACHED!" or "MISSION FAILED" }
-    result_detail:set { text = won and "YOU MADE IT!" or "OUT OF LIVES" }
+    result_detail:set { text = "SCORE " .. score .. "   BEST " .. best }
     show(result, true)
 end
 local function spawn()
@@ -120,7 +190,7 @@ local function spawn()
         if not obstacle.active then
             obstacle.active = true
             obstacle.lane = math.random(3)
-            obstacle.y = 110
+            obstacle.y = 145
             obstacle.sprite:set {
                 src = dir .. (math.random(2) == 1 and "asteroid.png" or "junk.png"),
                 x = lanes[obstacle.lane] + 2, y = obstacle.y,
@@ -133,7 +203,7 @@ end
 local function tick()
     if state ~= "playing" then return end
     ticks = ticks + 1
-    if ticks % 20 == 0 then spawn() end
+    if ticks % 40 == 0 then spawn() end
     for _, obstacle in ipairs(obstacles) do
         if obstacle.active then
             obstacle.y = obstacle.y + 6
@@ -147,11 +217,13 @@ local function tick()
             elseif obstacle.y > 390 then
                 obstacle.active = false
                 show(obstacle.sprite, false)
+                add_points(10)
             end
         end
     end
     if ticks % 10 == 0 then
         progress_label:set { text = "MOON " .. math.min(100, ticks // 6) .. "%" }
+        moon:set { zoom = 160 + ticks * 260 // 600 }
     end
     if ticks >= 600 then finish(true) end
 end
@@ -160,6 +232,7 @@ timer:pause()
 
 start_game = function()
     lane, lives, ticks, state = 2, 3, 0, "playing"
+    score = 0
     for _, obstacle in ipairs(obstacles) do
         obstacle.active = false
         show(obstacle.sprite, false)
@@ -167,6 +240,8 @@ start_game = function()
     rocket:set { x = lanes[lane] }
     lives_label:set { text = "LIVES 3" }
     progress_label:set { text = "MOON 0%" }
+    score_label:set { text = "SCORE 0" }
+    moon:set { zoom = 160 }
     show(result, false)
     show(home, false)
     show(game, true)
@@ -174,6 +249,7 @@ start_game = function()
 end
 return_home = function()
     timer:pause()
+    save_best()
     state = "home"
     show(game, false)
     show(home, true)
@@ -184,7 +260,10 @@ move = function(delta)
     rocket:set { x = lanes[lane] }
 end
 
-pageOnPause = function() timer:pause() end
+pageOnPause = function()
+    timer:pause()
+    save_best()
+end
 pageOnResume = function()
     if state == "playing" then timer:resume() end
 end

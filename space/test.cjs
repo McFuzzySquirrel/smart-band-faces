@@ -11,6 +11,21 @@ const source = fs.readFileSync(path.join(__dirname, "script/main.lua"), "utf8");
 const mock = `
 local subscriptions = {}
 local objects = {}
+local saved_data = "30"
+local fail_write = false
+local fail_read = false
+io = {
+    open = function(_, mode)
+        if mode == "r" and fail_read then return nil, "permission denied" end
+        if mode == "r" and not saved_data then return nil, "No such file or directory" end
+        if mode == "w" and fail_write then return nil, "permission denied" end
+        return {
+            read = function() return saved_data end,
+            write = function(self, value) saved_data = value; return self end,
+            close = function() return true end,
+        }
+    end,
+}
 package.loaded.lvgl = nil
 package.loaded.dataman = nil
 local function object(props)
@@ -59,26 +74,30 @@ subscriptions.systemStatusBattery(nil, 85 * 256)
 subscriptions.healthStepCount(nil, 6420 * 256)
 assert(battery.props.text == "BAT 85%" and steps.props.text == "6420")
 
-local play, left, right, retry, home_button
+local play, retry, home_button
 for _, o in ipairs(objects) do
     if o.props.w == 296 and o.props.h == 70 then play = o end
-    if o.props.w == 140 and o.props.x == 20 then left = o end
-    if o.props.w == 140 and o.props.x == 176 then right = o end
     if o.props.w == 222 and o.props.h == 44 then retry = o end
     if o.props.w == 80 and o.props.h == 36 then home_button = o end
 end
-assert(play and left and right and retry and home_button and game.flags[lvgl.FLAG.HIDDEN])
+assert(play and left_zone and right_zone and retry and home_button and game.flags[lvgl.FLAG.HIDDEN])
+assert(left_zone.props.x == 0 and right_zone.props.x == 168)
+assert(left_zone.props.y == 110 and left_zone.props.h == 370)
+assert(best == 30 and best_label.props.text == "BEST 30")
 play.callback(nil, lvgl.EVENT.SHORT_CLICKED)
 assert(state == "playing" and not timer.paused)
 assert(home.flags[lvgl.FLAG.HIDDEN] and not game.flags[lvgl.FLAG.HIDDEN])
-left.callback(nil, lvgl.EVENT.SHORT_CLICKED)
-left.callback(nil, lvgl.EVENT.SHORT_CLICKED)
+left_zone.callback(nil, lvgl.EVENT.SHORT_CLICKED)
+left_zone.callback(nil, lvgl.EVENT.SHORT_CLICKED)
 assert(lane == 1 and rocket.props.x == lanes[1])
-right.callback(nil, lvgl.EVENT.SHORT_CLICKED)
-right.callback(nil, lvgl.EVENT.SHORT_CLICKED)
-right.callback(nil, lvgl.EVENT.SHORT_CLICKED)
+right_zone.callback(nil, lvgl.EVENT.SHORT_CLICKED)
+right_zone.callback(nil, lvgl.EVENT.SHORT_CLICKED)
+right_zone.callback(nil, lvgl.EVENT.SHORT_CLICKED)
 assert(lane == 3 and rocket.props.x == lanes[3])
 
+obstacles[1].active, obstacles[1].lane, obstacles[1].y = true, 1, 389
+tick(); tick()
+assert(score == 10 and score_label.props.text == "SCORE 10" and best == 30)
 local function hit()
     obstacles[1].active, obstacles[1].lane, obstacles[1].y = true, lane, 270
     tick()
@@ -94,21 +113,44 @@ move(-1)
 assert(lane == 3)
 retry.callback(nil, lvgl.EVENT.SHORT_CLICKED)
 assert(lives == 3 and lane == 2 and result.flags[lvgl.FLAG.HIDDEN])
+add_points(40)
 pageOnPause()
-assert(timer.paused)
+assert(timer.paused and saved_data == "40" and not best_dirty)
 pageOnResume()
 assert(not timer.paused)
+fail_write = true
+add_points(10)
+pageOnPause()
+assert(best_dirty and notice.props.text == "HIGH SCORE NOT SAVED")
+fail_write = false
+save_best()
+assert(saved_data == "50" and not best_dirty)
+best = 0
+load_best()
+assert(best == 50 and best_label.props.text == "BEST 50")
+retry.callback(nil, lvgl.EVENT.SHORT_CLICKED)
 spawn = function() end
 for i = 1, 599 do tick() end
 assert(state == "playing" and progress_label.props.text == "MOON 98%")
+assert(moon.props.zoom > 160)
 tick()
 assert(state == "won" and timer.paused and progress_label.props.text == "MOON 100%")
-assert(result_title.props.text == "MOON REACHED!")
+assert(result_title.props.text == "MOON REACHED!" and score == 100 and saved_data == "100")
 home_button.callback(nil, lvgl.EVENT.SHORT_CLICKED)
 assert(state == "home" and not home.flags[lvgl.FLAG.HIDDEN])
 assert(game.flags[lvgl.FLAG.HIDDEN])
 pageOnResume()
 assert(timer.paused)
+saved_data = nil
+best, read_failed = 0, false
+load_best()
+assert(best == 0 and not read_failed)
+saved_data, fail_read = "900", true
+load_best()
+assert(read_failed and notice.props.text == "HIGH SCORE UNAVAILABLE")
+add_points(1000)
+save_best()
+assert(saved_data == "900")
 `;
 
 fengari.load(`${mock}\n${source}\n${checks}`, "rocket-launch-test")();

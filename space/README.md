@@ -7,21 +7,24 @@ Band 10 Pro** (336 x 480). The face displays the time, date, battery and steps.
 <img src="screenshots/moon-mission.png" width="220" alt="Moon mission game with a rocket dodging space junk">
 
 Screenshots are simulated using sample data; they are not device photographs.
-An earlier Rocket Launch version was installed on a Band 10 Pro running
-firmware 3.201.026. The updated moon mission and dim, time-only always-on
-display still need to be checked on the physical band. Behavior may vary by
-firmware.
+An earlier moon mission version was installed on a Band 10 Pro running
+firmware 3.201.026. The updated controls and persistent scoring still need to
+be checked on the physical band. Behavior may vary by firmware.
 
 ## Download and play
 
 Download [`rocket-launch.face`](dist/rocket-launch.face) with GitHub's
 download button and follow the [iPhone installation guide](../README.md#install-using-an-iphone).
 
-Tap **Play Moon Mission** to open the game. Use **Left** and **Right** to move
-between three lanes and avoid asteroids and space junk. You have three lives;
-reach the moon after about 30 seconds to win. Use **Home** to return to the
-clock, or **Retry** after a win or loss. The game pauses while the screen
-sleeps. Long-press an empty area to switch to another face.
+Tap **Play Moon Mission** to open the game. Tap the left or right side of the
+play area to move between three lanes and avoid asteroids and space junk. You
+have three lives; reach the growing moon after about 30 seconds to win. Each
+obstacle dodged earns 10 points, and reaching the moon earns 100 more. The
+best score is saved on the band; a message appears if it cannot be saved.
+
+Use **Home** to return to the clock, or **Retry** after a win or loss. The game
+pauses while the screen sleeps. Long-press the top of the game screen, outside
+**Home**, to switch to another face.
 
 ## Build on Linux
 
