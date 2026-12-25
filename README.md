@@ -1,51 +1,50 @@
-# Rocket Launch
+# Smart Band Faces
 
-A space-themed watch face for the Xiaomi Smart Band 10 Pro (336 x 480). It
-shows the time, date, battery and steps, with a rocket-launch timing game.
-Tap the game panel to launch, then tap again as the marker crosses the gold
-zone. A score of 100 is perfect; tap again to play another round.
+A collection of custom watch faces for Xiaomi smart bands. Each face has its
+own source, downloadable package, device compatibility notes and instructions.
+These are independent community projects, not official Xiaomi products.
 
-The preliminary tap-test face was installed and checked on a Band 10 Pro with
-firmware 3.201.026. The final Rocket Launch package still needs a physical-band
-check; the simulator cannot guarantee device behavior. A dim time-only
-always-on display is included, but also needs to be checked on the band.
+## Faces
 
-## Install from an iPhone
+| Face | Device | Preview | Download |
+| --- | --- | --- | --- |
+| [Rocket Launch](space/README.md) | Xiaomi Smart Band 10 Pro | [Screenshot](space/screenshots/rocket-launch.png) | [rocket-launch.face](space/dist/rocket-launch.face) |
 
-1. Download [`rocket-launch.face`](space/dist/rocket-launch.face) from GitHub
-   using the download button and save it to Files.
-2. Import the file into Band Faces and transfer it as you did the test face.
-   Keep Mi Fitness paired; do not unpair or reset the band.
-3. Check the time, date, battery and steps, then play the game. Long-press an
-   empty part of the face to return to the face selector.
+Rocket Launch combines a starfield clock with a tap-to-time rocket game. The
+screenshots are from a simulator with sample data, not photographs of a band.
+The preliminary compatibility face was tested on a Band 10 Pro with firmware
+3.201.026; the Rocket Launch package still needs a physical-device check.
 
-This uses a third-party app. Keep your pairing key, account details and device
-data private. If the face does not work, switch back to another face.
+## Install using an iPhone
 
-## Build on Linux
+1. Pair the band with Mi Fitness, then install
+   [Band Faces](https://apps.apple.com/app/band-faces/id6826762523).
+2. On the face's GitHub download page, use the download button to save the
+   `.face` file to Files on the iPhone. Sign in to GitHub if required.
+3. Import the file into Band Faces and transfer it to the band. Check the
+   individual face's instructions and compatible device before installing.
 
-The face uses the MIT-licensed packer and dependencies from
-[LESS 01](https://github.com/eltipografico/less-01-watchface); no artwork from
-that project is included. These commands require Git, Python with `venv`,
-Node.js 24+ and npm. Run them from this repository:
+Band Faces is a third-party app and may require your band's authentication
+key. Keep keys, account credentials and device data private. Do not unpair or
+factory-reset the band just to install a face. If a face misbehaves, long-press
+an empty area to switch back; otherwise use the face manager in your app.
 
-```sh
-git clone https://github.com/eltipografico/less-01-watchface.git ../less-01-watchface-tools
-git -C ../less-01-watchface-tools checkout 003464dcb0368f38b30dee2093c5e7ab21489d61
-(cd ../less-01-watchface-tools && bash setup.sh)
-../less-01-watchface-tools/.venv/bin/python space/generate_assets.py
-node ../less-01-watchface-tools/tools/face-calib/pack.mts space
-cp space/dist/rocket-launch.bin space/dist/rocket-launch.face
-```
+## Repository layout
 
-The artwork is generated from `space/generate_assets.py`; the watch-face and
-game logic are in `space/script/main.lua`. `prototype/` contains the separate
-compatibility-test face.
+Each finished face lives in its own directory, with its source, build
+instructions, screenshots and package. `prototype/` contains the separate
+Band 10 Pro compatibility-test face. See [Rocket Launch](space/README.md) for
+Linux build and testing instructions.
 
-To run focused logic checks, obtain
-[Band Face Viewer](https://github.com/hassan-xsf/band-face-viewer) and pass its
-bundled Lua runtime to the test:
+## Acknowledgements
 
-```sh
-node space/test.cjs /path/to/band-face-viewer/fengari-web.js
-```
+- [LESS 01](https://github.com/eltipografico/less-01-watchface) provides the
+  MIT-licensed Band 10 Pro packaging workflow used for Rocket Launch.
+- [Band 10 Toolkit](https://github.com/utsabfdahal/band10-toolkit) provides
+  the MIT-licensed watch-face compiler used by that workflow.
+- [Band Face Pack](https://github.com/hassan-xsf/band-face-pack) provides
+  device-specific Lua examples and documented Band 10 Pro compatibility.
+- [Band Face Viewer](https://github.com/hassan-xsf/band-face-viewer) provides
+  the simulator and Lua runtime used for previews and logic tests.
+- [Band Faces](https://apps.apple.com/app/band-faces/id6826762523) provides
+  the third-party iPhone installation route used for the compatibility test.
