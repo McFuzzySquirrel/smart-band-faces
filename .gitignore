@@ -1,0 +1,4 @@
+prototype/preview.png
+prototype/build/
+prototype/dist/*
+!prototype/dist/space-test.face

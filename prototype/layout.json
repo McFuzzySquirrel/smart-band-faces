@@ -1,0 +1,16 @@
+{
+  "canvas": {
+    "width": 336,
+    "height": 480
+  },
+  "assets": {
+    "digitSets": {}
+  },
+  "normal": {
+    "widgets": []
+  },
+  "aod": {
+    "enabled": false,
+    "widgets": []
+  }
+}
