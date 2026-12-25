@@ -7,9 +7,9 @@ Band 10 Pro** (336 x 480). The face displays the time, date, battery and steps.
 <img src="screenshots/moon-mission.png" width="220" alt="Moon mission game with a rocket dodging space junk">
 
 Screenshots are simulated using sample data; they are not device photographs.
-An earlier moon mission version was installed on a Band 10 Pro running
-firmware 3.201.026. The updated controls and persistent scoring still need to
-be checked on the physical band. Behavior may vary by firmware.
+The face, game controls and saved high score have been tested on a Band 10 Pro
+running firmware 3.201.026. The dim, time-only always-on display has not been
+confirmed on the physical band. Behavior may vary by firmware.
 
 ## Download and play
 
